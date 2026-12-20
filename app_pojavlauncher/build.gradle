@@ -100,7 +100,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.angelauramc.amethyst"
+        applicationId "de.granit.java"
         minSdkVersion 21
         targetSdkVersion 34
         versionCode 10000000
@@ -122,11 +122,11 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "Amethyst (Debug)"
-            resValue "string", "app_short_name", "Amethyst (Debug)"
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst.debug'
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
-            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
+            resValue "string", "app_name", "Granit Java (Debug)"
+            resValue "string", "app_short_name", "Granit Java (Debug)"
+            resValue 'string', 'application_package', 'de.granit.java.debug'
+            resValue 'string', 'storageProviderAuthorities', 'de.granit.java.scoped.gamefolder.debug'
+            resValue 'string', 'shareProviderAuthority', 'de.granit.java.scoped.controlfolder.debug'
         }
         proguard {
             initWith debug
@@ -142,14 +142,15 @@ android {
             // Don't set to true or java.awt will be a.a or something similar.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.customRelease
+            // Granit: wird danach mit dem Granit-Schluessel neu signiert
+            signingConfig signingConfigs.customDebug
             // defaultConfig already set
             // multiDexEnabled = true
             // debuggable = true
-            resValue "string", "app_name", "Amethyst"
-            resValue "string", "app_short_name", "Amethyst"
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder'
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst'
+            resValue "string", "app_name", "Granit Java"
+            resValue "string", "app_short_name", "Granit Java"
+            resValue 'string', 'storageProviderAuthorities', 'de.granit.java.scoped.gamefolder'
+            resValue 'string', 'application_package', 'de.granit.java'
         }
         gplay {
             initWith release

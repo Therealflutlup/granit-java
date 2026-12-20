@@ -304,6 +304,7 @@ public class LauncherActivity extends BaseActivity {
 
 
         IconCacheJanitor.runJanitor();
+        net.kdt.pojavlaunch.granit.GranitSetup.start(this);
         mRequestNotificationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),
                 isAllowed -> {
