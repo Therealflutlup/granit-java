@@ -1,0 +1,22 @@
+name: Unpack
+on:
+  push:
+    paths: ['granit-src.tgz']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quellcode entpacken
+        run: |
+          # Nichts zu tun, wenn das Paket schon entpackt und geloescht wurde
+          if [ ! -f granit-src.tgz ]; then echo "Kein Paket – nichts zu tun"; exit 0; fi
+          tar xzf granit-src.tgz
+          git rm -q granit-src.tgz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Granit-Anpassungen"
+          git push
